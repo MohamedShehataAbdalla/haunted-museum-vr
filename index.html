@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Haunted Museum VR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div id="hud">
+    <div class="brand">THE HAUNTED MUSEUM</div>
+    <div id="objective">ابحث عن المفاتيح: <b id="keyCount">0 / 3</b></div>
+    <div id="notice">اضغط داخل المشهد وابدأ الاستكشاف</div>
+  </div>
+  <div id="help">WASD للحركة · اسحب للنظر · انقر للتفاعل · F للمصباح</div>
+  <div id="mobileControls" aria-label="أزرار الحركة">
+    <button data-move="forward">▲</button><button data-move="left">◀</button>
+    <button data-move="back">▼</button><button data-move="right">▶</button>
+  </div>
+
+  <a-scene renderer="antialias: true; colorManagement: true" background="color:#030305"
+    fog="type: exponential; color:#050509; density:0.027" loading-screen="dotsColor:#a00; backgroundColor:#030305">
+    <a-assets>
+      <a-mixin id="wall" material="color:#15151b; roughness:1"></a-mixin>
+      <a-mixin id="frame" material="color:#3a2118; roughness:.8"></a-mixin>
+    </a-assets>
+
+    <a-light type="ambient" color="#536078" intensity="0.22"></a-light>
+    <a-light type="point" color="#d78b4a" intensity="1.1" distance="12" position="0 4 -8"></a-light>
+    <a-light type="point" color="#7f1d28" intensity=".75" distance="10" position="0 3 -22"></a-light>
+
+    <a-plane position="0 0 -14" rotation="-90 0 0" width="18" height="40" material="color:#25252b; roughness:1"></a-plane>
+    <a-plane position="0 5 -14" rotation="90 0 0" width="18" height="40" material="color:#0e0e14"></a-plane>
+    <a-box mixin="wall" position="-9 2.5 -14" width=".35" height="5" depth="40"></a-box>
+    <a-box mixin="wall" position="9 2.5 -14" width=".35" height="5" depth="40"></a-box>
+    <a-box mixin="wall" position="0 2.5 -34" width="18" height="5" depth=".35"></a-box>
+
+    <a-entity id="columns"></a-entity>
+
+    <a-entity class="interactive painting" data-message="التمثال لا يتحرك ما دمت تنظر إليه..." position="-8.72 2.6 -8" rotation="0 90 0">
+      <a-box mixin="frame" width=".18" height="2.8" depth="2.3"></a-box>
+      <a-plane position="-.1 0 0" rotation="0 -90 0" width="1.75" height="2.2" material="color:#26131c"></a-plane>
+      <a-text value="DON'T LOOK AWAY" position="-.12 -.72 0" rotation="0 -90 0" align="center" color="#c7aa83" width="2.6"></a-text>
+    </a-entity>
+
+    <a-entity id="statue" position="4 0 -15" statue-watcher>
+      <a-cylinder position="0 .35 0" radius="1" height=".7" color="#36363e"></a-cylinder>
+      <a-box position="0 1.7 0" width="1.1" height="2.7" depth=".75" color="#686873"></a-box>
+      <a-sphere position="0 3.25 0" radius=".58" color="#7d7d88"></a-sphere>
+      <a-sphere position="-.2 3.3 -.52" radius=".055" color="#c20d24" material="emissive:#c20d24; emissiveIntensity:2"></a-sphere>
+      <a-sphere position=".2 3.3 -.52" radius=".055" color="#c20d24" material="emissive:#c20d24; emissiveIntensity:2"></a-sphere>
+    </a-entity>
+
+    <a-entity id="keys"></a-entity>
+
+    <a-entity id="exit" position="0 0 -33.75">
+      <a-box position="0 2 0" width="4.2" height="4.25" depth=".35" color="#09090d"></a-box>
+      <a-box id="exitDoor" class="interactive" position="0 2 .2" width="3.5" height="4" depth=".25" color="#351e18"></a-box>
+      <a-text id="doorLabel" value="LOCKED — 3 KEYS" position="0 2 .36" align="center" color="#ff5264" width="5"></a-text>
+    </a-entity>
+
+    <a-entity id="player" position="0 0 3" bounded-movement>
+      <a-camera position="0 1.6 0" look-controls wasd-controls="acceleration:24">
+        <a-light id="flashlight" type="spot" color="#dce8ff" intensity="1.4" distance="14" angle="22" penumbra=".55" position="0 0 0"></a-light>
+        <a-cursor color="#fff" opacity=".85" fuse="false" raycaster="objects:.interactive; far:5"></a-cursor>
+      </a-camera>
+      <a-entity laser-controls="hand:right" raycaster="objects:.interactive; far:5"></a-entity>
+    </a-entity>
+  </a-scene>
+</body>
+</html>
